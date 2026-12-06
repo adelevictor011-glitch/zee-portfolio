@@ -10,7 +10,6 @@ zee-portfolio/
 ├── public/
 │   └── images/         # App screenshots + portrait
 ├── api/
-│   └── update-portfolio.js  # Serverless: GitHub auto-deploy from admin panel
 ├── vercel.json         # Vercel config
 └── apps.json           # App data (updated by admin panel → auto-deploys)
 ```
@@ -30,7 +29,6 @@ zee-portfolio/
 | `GITHUB_TOKEN` | Your GitHub Personal Access Token (Settings → Developer Settings → PAT → repo scope) |
 | `GITHUB_OWNER` | `adelevictor011-glitch` |
 | `GITHUB_REPO` | `zee-portfolio` |
-| `DEPLOY_SECRET` | Any strong random string — also paste into `index.html` in the `DEPLOY_SECRET` constant |
 
 ### 3. Admin Panel Password
 Password is SHA-1 hashed. Current password: ask Zee.
