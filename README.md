@@ -19,8 +19,8 @@ zee-portfolio/
 2. Create a new form → copy endpoint URL
 3. In `index.html`, find `FORMSPREE_ENDPOINT` and replace the placeholder
 
-### 2. Admin panel login
-Set `ADMIN_PASSWORD` and `ADMIN_COOKIE_SECRET` (a long random string) in Vercel. The password is checked by `/api/admin`; nothing secret is in `index.html`. Without both variables the login is refused.
+### 2. Updating apps
+There is no admin panel. Edit the `APPS` array in `index.html` and push; Vercel redeploys.
 
 ## Deploy
 Push to GitHub → Vercel auto-deploys on every commit.
