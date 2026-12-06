@@ -3546,7 +3546,6 @@ function submitContactForm() {
 document.getElementById('contact-modal')?.addEventListener('click', function(e) { if (e.target===this) closeContactModal(); });
 
 // ── ADMIN AUTH ─────────────────────────────────────────────────────────────────
-const ADMIN_HASH = 'de8290d4d35d437e1105d100b60e74113f97b2eb';
 
 // ── SECRET ADMIN TRIGGER - tap ZEE.DEV logo 7 times ─────────────────────────
 let zTapCount = 0;
@@ -3588,17 +3587,16 @@ let pendingOpen = false;
 
 // Restore session if previously authenticated
 (function() {
-  if (sessionStorage.getItem('zee_admin') === '1') {
+  fetch('/api/admin', { credentials: 'same-origin' }).then(r => {
+    if (!r.ok) return;
     adminUnlocked = true;
-    window.addEventListener('DOMContentLoaded', revealAdminTrigger);
-  }
+    if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', revealAdminTrigger);
+    else revealAdminTrigger();
+  }).catch(() => {});
 })();
 
-async function sha1(str) {
-  const buf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(str));
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
-}
 function adminSignOut() {
+  fetch('/api/admin', { method: 'DELETE', credentials: 'same-origin' }).catch(() => {});
   adminUnlocked = false;
   sessionStorage.removeItem('zee_admin_email');
   const btn = document.getElementById('admin-trigger');
@@ -3629,9 +3627,12 @@ function grantAdminAccess(email) {
 async function checkPin() {
   const val = document.getElementById('pin-input').value.trim();
   if (!val) return;
-  const hash = await sha1(val);
-  if (hash === ADMIN_HASH) {
-    sessionStorage.setItem('zee_admin','1');
+  let ok = false;
+  try {
+    const r = await fetch('/api/admin', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: val }) });
+    ok = r.ok;
+  } catch (e) {}
+  if (ok) {
     adminUnlocked = true;
     closePasswordModal();
     grantAdminAccess('madebyyouni@gmail.com');
