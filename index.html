@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add("js")</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zee - I Build Things That Actually Work</title>
@@ -27,10 +28,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700;1,9..144,900&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+/* Hallmark · shape: marketing page · genre: modern-minimal · theme: dark · redesign: polish
+ * paper: #0d0d0f · accent: amber · display: kept · body: kept
+ * nav: kept · signature: kept · states: the ones the page has
+ * axes: dark/kept/chromatic-amber · posture: kept · contrast: pass · v2.0.0 */
   :root{
     /* surfaces */
     --bg:#0a0a08; --surface-1:#13120f; --surface-2:#1b1a16;
     --border:rgba(253,252,248,.08);
+    --field-edge:rgba(253,252,248,.5);
     /* text: three solid colours, no opacity */
     --fg:#fdfcf8; --fg-2:#c9c5ba; --fg-3:#8f8a7e;
     /* accent: amber for action only */
@@ -52,13 +58,13 @@
     --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-6:24px; --s-8:32px; --s-12:48px; --s-16:64px;
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+  html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
   body {
     background: var(--bg);
     color: var(--fg);
     font-family: var(--body);
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   /* cursor handled by canvas - body hides OS cursor site-wide; interactive elements use cursor:pointer as fallback */
@@ -270,11 +276,11 @@
     border: 1px solid var(--border);
     box-shadow: var(--e-overlay);
     background: var(--bg);
-    opacity: 0; transform: translateY(8px) scale(0.98);
     transition: opacity 0.22s, transform 0.22s cubic-bezier(.25,.46,.45,.94);
     overflow: hidden; border-radius: var(--r-card);
   }
-  .app-preview-popup.visible { opacity: 1; transform: translateY(0) scale(1); }
+  html.js .app-preview-popup { opacity: 0; transform: translateY(8px) scale(0.98); }
+  html.js .app-preview-popup.visible { opacity: 1; transform: translateY(0) scale(1); }
   /* landscape mode - for wide desktop screenshots like Zing */
   .app-preview-popup.landscape { width: 560px; }
   .app-preview-popup.landscape .popup-carousel { height: 315px; } /* 16:9 at 560px */
@@ -360,7 +366,7 @@
     display: flex; align-items: center; gap: var(--s-2);
   }
   .popup-scroll-bar { flex: 1; height: 2px; background: var(--surface-2); border-radius: var(--r-chip); overflow: hidden; }
-  .popup-scroll-fill { height: 100%; background: var(--fg-3); border-radius: var(--r-chip); width: 0%; transition: width 0.1s linear; }
+  .popup-scroll-fill { height: 100%; background: var(--fg-3); border-radius: var(--r-chip); width: 100%; transform: scaleX(0); transform-origin: left; transition: transform 0.1s linear; }
   /* GAC static preview */
   .gac-preview {
     height: 180px; margin-bottom: var(--s-8);
@@ -802,8 +808,9 @@
     transition: border-color 0.2s; border-radius: var(--r-btn);
   }
   .modal-field input:focus, .modal-field textarea:focus, .modal-field select:focus {
-    border-color: var(--amber);
+    outline: 2px solid var(--amber); outline-offset: 2px;
   }
+  .modal-field input, .modal-field textarea, .modal-field select, .redeem-field input, .redeem-field select, .pin-input, .panel-input { border-color: var(--field-edge); }
   .modal-field textarea { resize: vertical; min-height: 90px; }
   .modal-field select option { background: var(--bg); }
   .modal-field input::placeholder, .modal-field textarea::placeholder {
@@ -812,6 +819,7 @@
   .modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
   .modal-actions { display: flex; gap: var(--s-3); margin-top: var(--s-8); align-items: center; }
   .modal-submit {
+    white-space: nowrap;
     flex: 1; background: var(--amber); border: none; color: var(--bg);
     font-family: var(--body); font-size: var(--t-14); font-weight: 700;
 
@@ -821,6 +829,7 @@
   .modal-submit:hover { background: var(--amber-hover); }
   .modal-submit:disabled { cursor: not-allowed;  background: var(--surface-2); color: var(--fg-3); }
   .modal-cancel {
+    white-space: nowrap;
     font-family: var(--body); font-size: var(--t-14);
     color: var(--fg-3); background: none; border: none;
     cursor: pointer;  transition: color 0.2s;
@@ -956,13 +965,13 @@
   @keyframes orb-dc { 0%,100%{transform:translate(0,0)} 33%{transform:translate(20px,-20px)} 66%{transform:translate(-16px,24px)} } .hero-title{ position: relative; z-index: 1; }
 
   /* ── v19: WORD STAGGER ─────────────────────────────────────────────────── */
-  .wd {
-    display: inline-block;
+  .wd { display: inline-block; }
+  html.js .wd {
     opacity: 0; transform: translateY(24px) skewY(1.5deg);
     transition: opacity .55s cubic-bezier(.25,.46,.45,.94),
                 transform .55s cubic-bezier(.25,.46,.45,.94);
   }
-  .wd.vis { opacity: 1; transform: translateY(0) skewY(0deg); }
+  html.js .wd.vis { opacity: 1; transform: translateY(0) skewY(0deg); }
   /* hero-title itself is just a container now; words animate independently */
   body.js-ready .hero-title {
     opacity: 1 !important; transform: none !important; transition: none !important;
@@ -1027,10 +1036,10 @@
     position: absolute; bottom: 0; left: 0; right: 0;
     background: linear-gradient(to top, var(--bg) 0%, color-mix(in srgb, var(--bg) 70%, transparent) 60%, transparent 100%);
     padding: var(--s-8) var(--s-4) var(--s-3);
-    opacity: 0; transform: translateY(6px);
     transition: opacity 0.25s, transform 0.25s;
     pointer-events: none; z-index: 3;
   }
+  html.js .app-card-story { opacity: 0; transform: translateY(6px); }
   .app-card:hover .app-card-story,
   .app-card:focus-within .app-card-story,
   .app-card-story.visible {
@@ -1199,7 +1208,7 @@
 .quiz-opt {
   background: var(--surface-2); border: 1px solid var(--border);
   color: var(--fg-2); font-size: var(--t-16); padding: var(--s-2) var(--s-4);
-  text-align: left; cursor: pointer; transition: all 0.15s;
+  text-align: left; cursor: pointer; transition: color .2s, background-color .2s, border-color .2s, opacity .2s, transform .2s 0.15s;
   font-family: var(--body); min-height: 40px; border-radius: var(--r-card);
 }
 .quiz-opt:hover:not(:disabled) { background: var(--surface-2); border-color: var(--fg-3); color: var(--fg); }
@@ -1321,7 +1330,7 @@
   outline: none; transition: border-color 0.2s; min-height: 44px;
   box-sizing: border-box;
 }
-.redeem-field input:focus, .redeem-field select:focus { border-color: var(--amber); }
+.redeem-field input:focus, .redeem-field select:focus { outline: 2px solid var(--amber); outline-offset: 2px; }
 .redeem-field select option { background: var(--surface-1); }
 .redeem-submit {
   margin-top: var(--s-2); width: 100%; background: var(--amber); color: var(--bg);
@@ -1339,7 +1348,7 @@
 @media (max-width: 700px) {
   .adp-body { grid-template-columns: 1fr; }
   .adp-col-left { border-right: none; border-bottom: 1px solid var(--border); }
-  .adp-inner { width: 100vw; }
+  .adp-inner { width: 100%; }
   .zeeng-widget { bottom: 1.5rem; right: 1rem; }
   .beta-offer-banner { padding: var(--s-6); }
   .apps-section .section-title { font-size: var(--t-16); }
@@ -1365,6 +1374,7 @@
 
   .apps-section { padding: 0 var(--s-6); }
 }
+@media (max-width: 480px) { .section-header { padding-left: var(--s-6); padding-right: var(--s-6); } }
 
 /* ── PROCESS SECTION (v21 — swipe carousel) ─────────────────────────────────── */
 #process {
@@ -1436,11 +1446,11 @@
 }
 .process-card-title span::after {
   content: ''; position: absolute; bottom: -4px; left: 0;
-  height: 2px; width: 0; background: var(--fg-3);
+  height: 2px; width: 100%; transform: scaleX(0); transform-origin: left; background: var(--fg-3);
   border-radius: var(--r-card);
-  transition: width 0.55s 0.2s ease;
+  transition: transform 0.55s 0.2s ease;
 }
-.process-slide.active .process-card-title span::after { width: 100%; }
+.process-slide.active .process-card-title span::after { transform: scaleX(1); }
 .process-card-body {
   font-family: var(--body); font-size: var(--t-16);
   color: var(--fg-2); line-height: 1.75;
@@ -1478,11 +1488,11 @@
 }
 .process-pip.active::after {
   content: ''; position: absolute; top: 0; left: 0;
-  height: 100%; width: 100%; background: var(--amber);
+  height: 100%; width: 100%; transform-origin: left; background: var(--amber);
   border-radius: var(--r-chip);
   animation: pipFill 5s linear forwards;
 }
-@keyframes pipFill { from { width: 0% } to { width: 100% } }
+@keyframes pipFill { from { transform: scaleX(0) } to { transform: scaleX(1) } }
 .process-nav {
   display: flex; align-items: center; justify-content: space-between;
   margin-top: var(--s-6);
@@ -1805,8 +1815,8 @@
   }
   .quiz-progress-fill {
     height: 100%; background: var(--fg-3);
-    border-radius: var(--r-chip); transition: width 0.3s ease;
-    width: 0;
+    border-radius: var(--r-chip); transition: transform 0.3s ease;
+    width: 100%; transform: scaleX(0); transform-origin: left;
   }
   .quiz-progress-label {
     font-family: var(--body); font-size: var(--t-12);
@@ -1822,7 +1832,7 @@
     font-family: var(--body); font-size: var(--t-14);
      color: var(--amber); background: none;
     border: 1px solid var(--amber); border-radius: var(--r-btn);
-    padding: var(--s-1) var(--s-3); cursor: pointer; transition: all 0.2s;
+    padding: var(--s-1) var(--s-3); cursor: pointer; transition: color .2s, background-color .2s, border-color .2s, opacity .2s, transform .2s 0.2s;
     white-space: nowrap; flex-shrink: 0;
   }
   .section-toggle-btn:hover { background: var(--surface-2); border-color: var(--amber); }
@@ -1909,7 +1919,7 @@
     font-family: var(--body); font-size: var(--t-14);
     padding: var(--s-2) var(--s-4); border: 1px solid var(--border);
     border-radius: var(--r-chip); background: none; color: var(--fg-2);
-    cursor: pointer; transition: all 0.2s;
+    cursor: pointer; transition: color .2s, background-color .2s, border-color .2s, opacity .2s, transform .2s 0.2s;
   }
   .vgf-opt:hover, .vgf-opt.selected {
     border-color: var(--amber); color: var(--amber); background: var(--surface-2);
@@ -2068,7 +2078,7 @@ html:not(.zl-on) #zl { display: none; }
   transition: opacity .3s;
 }
 .zl-bar { width: min(240px, 60vw); height: 2px; background: var(--border); border-radius: var(--r-chip); overflow: hidden; }
-.zl-bar i { display: block; height: 100%; width: 0; background: var(--fg-3); transition: width .25s ease-out; }
+.zl-bar i { display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: left; background: var(--fg-3); transition: transform .25s ease-out; }
 .zl-pct { font-family: var(--body); font-size: var(--t-12); color: var(--fg-2);  }
 @media (prefers-reduced-motion: reduce) {
   #zl { transition: opacity .3s; } #zl.zl-out { transform: none; opacity: 0; }
@@ -2081,7 +2091,7 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
 /* hero: one screen, headline + portrait + one button */
 #hero {
   position: relative; z-index: 1; overflow: hidden;
-  min-height: 100vh; min-height: 100svh;
+  min-height: 100svh; min-height: 100svh;
   display: grid; align-items: center; grid-template-columns: minmax(0, 1fr);
   padding-block: calc(var(--s-16) + var(--s-12)) var(--s-12);
   padding-inline: var(--s-12);
@@ -2247,7 +2257,7 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
   var fill = document.getElementById('zl-fill'), pct = document.getElementById('zl-pct'), line = document.getElementById('zl-line');
   var tick = setInterval(function () {
     p += (90 - p) * 0.045;
-    fill.style.width = p.toFixed(1) + '%'; pct.textContent = Math.round(p) + '%';
+    fill.style.transform = 'scaleX(' + (p / 100).toFixed(3) + ')'; pct.textContent = Math.round(p) + '%';
   }, 80);
   var rot = setInterval(function () {
     li = (li + 1) % lines.length; line.style.opacity = 0;
@@ -2257,7 +2267,7 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
     if (done) return; done = true;
     window.__zlDone = true;
     clearInterval(tick); clearInterval(rot);
-    fill.style.width = '100%'; pct.textContent = '100%';
+    fill.style.transform = 'scaleX(1)'; pct.textContent = '100%';
     var wait = Math.max(0, 700 - (Date.now() - t0));
     setTimeout(function () {
       var zl = document.getElementById('zl');
@@ -2301,7 +2311,7 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
     <li><a href="#section-pipeline">Pipeline</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <button type="button" class="nav-cta" onclick="openContactModal()">Work with me →</button>
+  <button type="button" class="nav-cta" onclick="openContactModal()">Work with me</button>
   <button type="button" class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false" onclick="toggleMobileMenu()">
     <span></span><span></span><span></span>
   </button>
@@ -2322,10 +2332,10 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
     <div class="hero-copy">
       <h1 class="hero-title">
         <span class="wd" data-i="0">I</span> <span class="wd" data-i="1">turn</span><br>
-        <em class="wd" data-i="2">"what if"</em><br>
+        <span class="wd" data-i="2">"what if"</span><br>
         <span class="wd" data-i="3">into</span> <span class="shipped wd" data-i="4">shipped.</span>
       </h1>
-      <a href="#work" class="hero-cta-primary">See what I've built →</a>
+      <a href="#work" class="hero-cta-primary">See what I've built</a>
     </div>
     <figure class="hero-mascot" id="hero-mascot" role="img" tabindex="0" aria-label="Zee the zebra, the site mascot, waving in a charcoal hoodie with a green shipped tick and a pencil behind his ear">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="90 95 600 750" fill="none" aria-hidden="true" class="zz">
@@ -2405,7 +2415,7 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
 <div class="zeeng-bar">
 <div id="zeeng-widget" class="zeeng-widget" role="complementary" aria-label="Zeeng Points">
   <div class="zeeng-widget-inner" onclick="ZEENG.points > 0 ? openRedeemForm() : null">
-    <span class="zeeng-icon">⚡</span>
+    <span class="zeeng-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
     <div class="zeeng-info">
       <span class="zeeng-label">Zeeng</span>
       <span class="zeeng-val" id="zeeng-points-val">0</span>
@@ -2467,7 +2477,7 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
         <div class="sbox-divider"></div>
         <div class="sbox-meta">
           <div class="sbox-title">Beta Access Open</div>
-          <div class="sbox-sub">Built · <span id="sbox-count-2">5</span> apps · Limited beta</div>
+          <div class="sbox-sub">Built: <span id="sbox-count-2">5</span> apps, limited beta</div>
         </div>
         <div class="sbox-arr">↓</div>
       </div>
@@ -2476,15 +2486,15 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
           <div class="sbox-beta-banner">
             <div class="sbox-beta-badge">Limited beta</div>
             <div class="sbox-beta-headline">Be the first. Three months free. No card.</div>
-            Every app here is fully built and running — waiting for people to actually use it. First 10 beta testers on each app get three months free at launch. Show up, use the thing, tell me what's broken. That's the whole deal.
+            Every app here is fully built and running, waiting for people to actually use it. First 10 beta testers on each app get three months free at launch. Show up, use the thing, tell me what's broken. That's the whole deal.
             <br>
-            <a href="#contact" class="sbox-beta-cta" onclick="openContactModal()">Claim your beta spot →</a>
+            <a href="#contact" class="sbox-beta-cta" onclick="openContactModal()">Claim your beta spot</a>
           </div>
           <div class="app-carousel-wrap">
             <div class="app-carousel" id="carousel-beta"></div>
             <div class="carousel-nav">
-              <button class="carousel-nav-btn" onclick="scrollCarousel('carousel-beta',-1)">←</button>
-              <button class="carousel-nav-btn" onclick="scrollCarousel('carousel-beta',1)">→</button>
+              <button class="carousel-nav-btn" onclick="scrollCarousel('carousel-beta',-1)" aria-label="Previous">Prev</button>
+              <button class="carousel-nav-btn" onclick="scrollCarousel('carousel-beta',1)" aria-label="Next">Next</button>
             </div>
           </div>
         </div>
@@ -2507,8 +2517,8 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
           <div class="app-carousel-wrap">
             <div class="app-carousel" id="carousel-pipeline"></div>
             <div class="carousel-nav">
-              <button class="carousel-nav-btn" onclick="scrollCarousel('carousel-pipeline',-1)">←</button>
-              <button class="carousel-nav-btn" onclick="scrollCarousel('carousel-pipeline',1)">→</button>
+              <button class="carousel-nav-btn" onclick="scrollCarousel('carousel-pipeline',-1)" aria-label="Previous">Prev</button>
+              <button class="carousel-nav-btn" onclick="scrollCarousel('carousel-pipeline',1)" aria-label="Next">Next</button>
             </div>
           </div>
           <div class="sbox-bcc">
@@ -2519,7 +2529,7 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
               <div class="bcc-stage active">Stage 1: Guess the concept</div>
               <div class="bcc-stage">Stage 2: Challenge the name</div>
               <div class="bcc-stage">Stage 3: Challenge the stack</div>
-              <div class="bcc-stage">Stage 4: Full quiz unlocks</div>
+              <div class="bcc-stage">Stage 4: Full quiz opens</div>
             </div>
           </div>
         </div>
@@ -2563,7 +2573,6 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
 
 <section id="process">
   <div class="section-header reveal">
-    <div class="section-label" data-num="02">How I work</div>
     <h2 class="section-title">From idea to shipped.</h2>
   </div>
 
@@ -2581,13 +2590,13 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
               </div>
               <div class="process-card-title"><span>Brief.</span></div>
               <div class="process-card-body">
-                You tell me the problem. I push back on half of it — not to be difficult, but because what you say you want and what will actually fix things are usually two different conversations.<br><br>
+                You tell me the problem. I push back on half of it, not to be difficult, but because what you say you want and what will actually fix things are usually two different conversations.<br><br>
                 We figure that out first. The brief is where the real work starts.
               </div>
             </div>
             <div class="process-card-footer">
-              <div class="process-card-icon">🎯</div>
-              <div class="process-card-hint">Swipe or use arrows →</div>
+              <div class="process-card-icon">01</div>
+              <div class="process-card-hint">Swipe or use arrows</div>
             </div>
           </div>
         </div>
@@ -2602,11 +2611,11 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
               <div class="process-card-title"><span>Build.</span></div>
               <div class="process-card-body">
                 I work in the open. You see something real within days, not a Notion doc full of plans.<br><br>
-                If something needs to change, we catch it early — before you've committed a budget to the wrong direction. Nothing goes into a dark room for a month.
+                If something needs to change, we catch it early, before you've committed a budget to the wrong direction. Nothing goes into a dark room for a month.
               </div>
             </div>
             <div class="process-card-footer">
-              <div class="process-card-icon">⚒️</div>
+              <div class="process-card-icon">02</div>
               <div class="process-card-hint">Keep going →</div>
             </div>
           </div>
@@ -2621,12 +2630,12 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
               </div>
               <div class="process-card-title"><span>Test.</span></div>
               <div class="process-card-body">
-                Real users, real feedback — before anything goes live. Not me guessing from a desk.<br><br>
+                Real users, real feedback, before anything goes live. Not me guessing from a desk.<br><br>
                 Actual people who look like your customers, using the actual product, telling me what's broken. That's the only data that matters.
               </div>
             </div>
             <div class="process-card-footer">
-              <div class="process-card-icon">🔬</div>
+              <div class="process-card-icon">03</div>
               <div class="process-card-hint">Almost there →</div>
             </div>
           </div>
@@ -2642,11 +2651,11 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
               <div class="process-card-title"><span>Launch.</span></div>
               <div class="process-card-body">
                 Live, deployed, handed off properly. Not "good luck, here's a GitHub link."<br><br>
-                You get credentials, documentation, and a plain guide for when something breaks at 2am. It will break at 2am at least once. That's not a bug — that's software.
+                You get credentials, documentation, and a plain guide for when something breaks at 2am. It will break at 2am at least once. That's not a bug, that's software.
               </div>
             </div>
             <div class="process-card-footer">
-              <div class="process-card-icon">🚀</div>
+              <div class="process-card-icon">04</div>
               <div class="process-card-hint">One more →</div>
             </div>
           </div>
@@ -2666,7 +2675,7 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
               </div>
             </div>
             <div class="process-card-footer">
-              <div class="process-card-icon">♻️</div>
+              <div class="process-card-icon">05</div>
               <div class="process-card-hint">That's the full flow.</div>
             </div>
           </div>
@@ -2686,7 +2695,7 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
     <div class="process-nav">
       <button class="process-nav-btn" id="pc-prev" onclick="pcStep(-1)" disabled>← Prev</button>
       <div class="process-nav-step-label" id="pc-label">Step 1 of 5</div>
-      <button class="process-nav-btn" id="pc-next" onclick="pcStep(1)">Next →</button>
+      <button class="process-nav-btn" id="pc-next" onclick="pcStep(1)">Next</button>
     </div>
   </div>
 </section>
@@ -2701,7 +2710,6 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
 <!-- ABOUT -->
 <section id="about">
   <div class="section-header reveal">
-    <div class="section-label" data-num="03">The founder</div>
     <div class="section-header-row">
       <h2 class="section-title">Who I Am</h2>
       <button class="section-toggle-btn" id="toggle-about" onclick="toggleSection('about')">
@@ -2724,7 +2732,7 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
       </div>
       <div class="about-portrait-caption">
         <div class="about-portrait-name">Uzo Nnabike</div>
-        <div class="about-portrait-role">Founder · Builder · Lagos</div>
+        <div class="about-portrait-role">Founder, builder, Lagos</div>
       </div>
     </div>
   </div>
@@ -2778,7 +2786,6 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
 <!-- CONTACT -->
 <section id="contact">
   <div class="section-header reveal">
-    <div class="section-label" data-num="03">Get in touch</div>
     <h2 class="section-title">Say Hello</h2>
   </div>
   <div id="contact-inner">
@@ -2792,19 +2799,19 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
     <div class="contact-links">
       <a href="mailto:madebyyouni@gmail.com" class="contact-link">
         madebyyouni@gmail.com
-        <span>Email →</span>
+        <span>Email</span>
       </a>
       <a href="https://www.linkedin.com/in/uzo-nnabike-229ba92a5" class="contact-link" target="_blank">
-        LinkedIn - Uzo Nnabike
-        <span>Connect →</span>
+        LinkedIn, Uzo Nnabike
+        <span>Connect</span>
       </a>
       <a href="https://x.com/madebyyouni" class="contact-link" target="_blank">
         @madebyyouni on X
-        <span>Follow →</span>
+        <span>Follow</span>
       </a>
       <a href="#" class="contact-link" style="cursor:default;" onclick="return false;">
         Threads
-        <span>Coming Soon ☕</span>
+        <span>Coming soon</span>
       </a>
     </div>
   </div>
@@ -2812,7 +2819,7 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-left">© 2026 Zee · Lagos, Nigeria · Building in public</div>
+  <div class="footer-left">© 2026 Zee, Lagos, Nigeria. Building in public</div>
   <div class="footer-right">Made by <span style="color:var(--fg)">Youni</span> · All rights reserved</div>
 </footer>
 </div><!-- /right-panel -->
@@ -2859,7 +2866,7 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
           <span data-fs-error="message" style="font-family:var(--body);font-size:var(--t-14);color:var(--danger);margin-top:var(--s-1);display:block;"></span>
         </div>
         <div class="modal-actions">
-          <button type="submit" class="modal-submit" id="cf-submit" data-fs-submit-btn>Send it →</button>
+          <button type="submit" class="modal-submit" id="cf-submit" data-fs-submit-btn>Send it</button>
           <button type="button" class="modal-cancel" onclick="closeContactModal()">Maybe later</button>
         </div>
       </form>
@@ -2888,7 +2895,7 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
     </div>
     <div class="pin-error" id="pin-error"></div>
     <div class="modal-actions" style="margin-top:var(--s-6);">
-      <button class="modal-submit" onclick="checkPin()">Let me in →</button>
+      <button class="modal-submit" onclick="checkPin()">Let me in</button>
       <button class="modal-cancel" onclick="closePasswordModal()">Never mind</button>
     </div>
   </div>
@@ -2908,11 +2915,10 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
   <div class="popup-dots" id="popup-dots"></div>
 </div>
 
-<button id="admin-trigger" title="Manage Apps" onclick="openAdminPanel()" style="opacity:0;pointer-events:none;position:fixed;bottom:2.5rem;right:2.5rem;z-index:150;background:var(--amber);color:var(--bg);border:none;border-radius:var(--r-btn);width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-family:var(--body);font-size:var(--t-16);">⚡</button>
+<button id="admin-trigger" title="Manage Apps" onclick="openAdminPanel()" style="opacity:0;pointer-events:none;position:fixed;bottom:2.5rem;right:2.5rem;z-index:150;background:var(--amber);color:var(--bg);border:none;border-radius:var(--r-btn);width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-family:var(--body);font-size:var(--t-16);"></button>
 <div id="admin-panel">
   <div class="panel-header">
-    <div class="panel-title">⚡ App manager</div>
-    <button class="deploy-btn" id="deploy-btn" onclick="deployToGitHub()" title="Commit & deploy to Vercel">↑ Deploy</button>
+    <div class="panel-title">App manager</div>
     <button class="panel-close" onclick="togglePanel()">✕</button>
   </div>
   <div class="panel-messages" id="panel-messages"></div>
@@ -3198,7 +3204,7 @@ function renderApps() {
         </div>
         <div class="acs-name">${app.name}</div>
         <div class="acs-desc">${app.desc}</div>
-        ${appVisitUrl(app) ? `<a class="acs-visit" href="${appVisitUrl(app)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${app.status === 'invite' ? 'Visit app · invite only' : 'Visit live app'} <span aria-hidden="true">↗</span></a>` : ''}
+        ${appVisitUrl(app) ? `<a class="acs-visit" href="${appVisitUrl(app)}" target="_blank"  onclick="event.stopPropagation()">${app.status === 'invite' ? 'Visit app · invite only' : 'Visit live app'} <span aria-hidden="true">↗</span></a>` : ''}
       </div>
       <div class="acs-footer">
         <div class="acs-status">
@@ -3516,7 +3522,7 @@ function closeContactModal() {
     ['cf-name','cf-email','cf-message'].forEach(id => document.getElementById(id).value = '');
     document.getElementById('cf-type').value = '';
     const btn = document.getElementById('cf-submit');
-    btn.disabled = false; btn.textContent = 'Send it →';
+    btn.disabled = false; btn.textContent = 'Send it';
   }, 400);
 }
 function submitContactForm() {
@@ -3648,38 +3654,6 @@ function togglePinVisibility() {
 document.getElementById('pin-input').addEventListener('keydown', e => { if (e.key==='Enter') checkPin(); });
 document.getElementById('password-modal').addEventListener('click', function(e) { if (e.target===this) closePasswordModal(); });
 
-
-// ── GITHUB AUTO-DEPLOY ────────────────────────────────────────────────────────
-const DEPLOY_SECRET = 'PASTE_YOUR_DEPLOY_SECRET_HERE'; // ← replace before going live
-
-async function deployToGitHub() {
-  const btn = document.getElementById('deploy-btn');
-  if (!btn) return;
-
-  if (!DEPLOY_SECRET || DEPLOY_SECRET.includes('PASTE_YOUR')) {
-    addMsg('ai', '⚠️ Deploy secret not set. Open <code>index.html</code>, find <code>DEPLOY_SECRET</code> and replace the placeholder with the value you set in Vercel dashboard.');
-    return;
-  }
-  btn.disabled = true; btn.textContent = '↑ Deploying...'; btn.className = 'deploy-btn deploying';
-  try {
-    const res = await fetch('/api/update-portfolio', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-deploy-secret': DEPLOY_SECRET },
-      body: JSON.stringify({ apps: APPS })
-    });
-    const data = await res.json();
-    if (res.ok && data.success) {
-      btn.textContent = '✓ Deployed'; btn.className = 'deploy-btn success';
-      addMsg('ai', '✅ Committed to GitHub! Vercel is deploying now - live in ~30 seconds.' +
-        (data.commit ? ` <a href="${data.commit}" target="_blank" style="color:var(--fg)">View commit →</a>` : ''));
-      setTimeout(() => { btn.disabled = false; btn.textContent = '↑ Deploy'; btn.className = 'deploy-btn'; }, 4000);
-    } else { throw new Error(data.error || 'Deploy failed'); }
-  } catch(err) {
-    btn.textContent = '✗ Failed'; btn.className = 'deploy-btn error';
-    addMsg('ai', '❌ Deploy failed: ' + err.message);
-    setTimeout(() => { btn.disabled = false; btn.textContent = '↑ Deploy'; btn.className = 'deploy-btn'; }, 3000);
-  }
-}
 
 // ── ADMIN PANEL ────────────────────────────────────────────────────────────────
 let panelOpen = false;
@@ -4315,7 +4289,7 @@ function renderQuiz(app) {
         <span class="quiz-pts-preview">${total * 50} pts available</span>
       </div>
       <div class="quiz-progress">
-        <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quiz-prog-${app.id}" style="width:0"></div></div>
+        <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quiz-prog-${app.id}"></div></div>
         <div class="quiz-progress-label" id="quiz-prog-label-${app.id}">0 / ${total} answered</div>
       </div>
       ${qs}
@@ -4342,7 +4316,7 @@ function selectOpt(btn, appId, qi, oi, correct, total) {
   const tot = total || (APPS.find(a => a.id === appId)?.quiz?.length || 5);
   const progFill = document.getElementById(`quiz-prog-${appId}`);
   const progLabel = document.getElementById(`quiz-prog-label-${appId}`);
-  if (progFill) progFill.style.width = (answered / tot * 100) + '%';
+  if (progFill) progFill.style.transform = 'scaleX(' + (answered / tot) + ')';
   if (progLabel) progLabel.textContent = `${answered} / ${tot} answered`;
   // Enable submit if all answered
   if (answered >= tot) {
@@ -4625,7 +4599,7 @@ attachPreviewListeners();
 })();
 </script>
 
-<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+<script src="https://unpkg.com/@formspree/ajax@1.1.1" defer></script>
 
 <!-- APP DETAIL PANEL ────────────────────────────────────────────────────────── -->
 <div id="app-detail-panel" class="app-detail-panel" role="dialog" aria-modal="true" aria-hidden="true" aria-label="App detail">
@@ -4635,7 +4609,7 @@ attachPreviewListeners();
       <div>
         <div class="adp-tag" id="adp-tag"></div>
         <h2 class="adp-title" id="adp-title"></h2>
-        <a class="adp-visit" id="adp-visit" href="#" target="_blank" rel="noopener" hidden>Visit live app <span aria-hidden="true">↗</span></a>
+        <a class="adp-visit" id="adp-visit" href="#" target="_blank"  hidden>Visit live app <span aria-hidden="true">↗</span></a>
       </div>
       <button type="button" class="adp-close" onclick="closeAppPanel()" aria-label="Close">✕</button>
     </div>
@@ -4662,7 +4636,7 @@ attachPreviewListeners();
       <button type="button" class="adp-close" onclick="closeRedeemPanel()" aria-label="Close">✕</button>
     </div>
     <div class="redeem-points-display">
-      <span class="zeeng-icon">⚡</span>
+      <span class="zeeng-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
       <span id="redeem-total" class="redeem-total">0</span>
       <span class="redeem-pts-word">points</span>
     </div>
@@ -4691,7 +4665,7 @@ attachPreviewListeners();
       </div>
       <input type="hidden" name="zeeng_points" id="redeem-zeeng-pts" value="0" />
       <input type="hidden" name="quiz_breakdown" id="redeem-breakdown-hidden" value="" />
-      <button type="submit" class="redeem-submit">Claim my reward →</button>
+      <button type="submit" class="redeem-submit">Claim my reward</button>
     </form>
   </div>
 </div>
