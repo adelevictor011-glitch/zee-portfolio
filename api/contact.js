@@ -10,7 +10,6 @@
 //   ALERT_FROM_EMAIL   A sender already verified in Brevo, e.g. hello@imagendai.com
 //   ALERT_TO_EMAIL     Where triage alerts go. Default: madebyyouni@gmail.com
 //   GROQ_API_KEY       Groq key. Without it, you still get the alert, just without the AI triage.
-//   AUTO_REPLY         Leave unset until the domain is ready; "on" emails the sender the draft automatically.
 //   REPLY_FROM_EMAIL   Branded sender for those replies (needs the domain), e.g. zee@madebyyouni.com
 
 const SITE = "https://gotozee.vercel.app";
@@ -138,13 +137,5 @@ export default async function handler(req, res) {
     replyTo: lead.email
   });
 
-  let autoReplied = false;
-  if (process.env.AUTO_REPLY === "on" && process.env.REPLY_FROM_EMAIL && reply) {
-    autoReplied = await brevoSend({
-      from: process.env.REPLY_FROM_EMAIL, fromName: "Zee", to: lead.email, subject: ai.subject,
-      html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;white-space:pre-wrap">${esc(reply)}</div>`,
-      text: reply, replyTo: OWNER_EMAIL
-    });
-  }
-  return res.status(alerted ? 200 : 202).json({ ok: true, alerted, autoReplied });
+  return res.status(alerted ? 200 : 202).json({ ok: true, alerted });
 }
