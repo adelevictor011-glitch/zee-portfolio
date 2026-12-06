@@ -52,13 +52,13 @@
     --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-6:24px; --s-8:32px; --s-12:48px; --s-16:64px;
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; overflow-x: clip; }
   body {
     background: var(--bg);
     color: var(--fg);
     font-family: var(--body);
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip; /* clip, not hidden: hidden breaks the sticky header */
   }
 
   /* cursor handled by canvas - body hides OS cursor site-wide; interactive elements use cursor:pointer as fallback */
@@ -1339,7 +1339,7 @@
 @media (max-width: 700px) {
   .adp-body { grid-template-columns: 1fr; }
   .adp-col-left { border-right: none; border-bottom: 1px solid var(--border); }
-  .adp-inner { width: 100vw; }
+  .adp-inner { width: 100%; }
   .zeeng-widget { bottom: 1.5rem; right: 1rem; }
   .beta-offer-banner { padding: var(--s-6); }
   .apps-section .section-title { font-size: var(--t-16); }
