@@ -2151,7 +2151,7 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
     window.__zlDone = true;
     clearInterval(tick); clearInterval(rot);
     fill.style.width = '100%'; pct.textContent = '100%';
-    var wait = Math.max(0, 700 - (Date.now() - t0));
+    var wait = Math.max(0, 300 - (Date.now() - t0));
     setTimeout(function () {
       var zl = document.getElementById('zl');
       zl.classList.add('zl-out');
@@ -2162,7 +2162,7 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
   }
   function ready() {
     var fonts = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
-    Promise.race([fonts, new Promise(function (r) { setTimeout(r, 1200); })]).then(finish);
+    Promise.race([fonts, new Promise(function (r) { setTimeout(r, 600); })]).then(finish);
   }
   var readyCalled = false;
   window.zlReady = function () { if (!readyCalled) { readyCalled = true; ready(); } };
@@ -2695,6 +2695,10 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
         @madebyyouni on X
         <span>Follow →</span>
       </a>
+      <a href="https://wa.me/2349122503132?text=Hi%20Zee%2C%20I%20saw%20your%20portfolio." class="contact-link" target="_blank" rel="noopener noreferrer">
+        WhatsApp - +234 912 250 3132
+        <span>Chat →</span>
+      </a>
       <a href="#" class="contact-link" style="cursor:default;" onclick="return false;">
         Threads
         <span>Coming Soon ☕</span>
@@ -2809,15 +2813,15 @@ let APPS = JSON.parse(localStorage.getItem('zee_apps') || 'null') || [
     id: 1, pricing: "Paid", name: "Imagend",
     section: 1,
     tag: "AI × image generation", status: "live",
-    desc: "The image-side companion to Zing. Generates expert-level image prompts across 28 aesthetic styles - for ads, product shots, brand visuals, and everything in between. Lock what you love, swap what you don't.",
+    desc: "Turns one idea into expert prompts for 9 image models and 5 video models, across 48 image styles - for ads, product shots, brand visuals, and everything in between. Lock what you love, swap what you don't.",
     story: "It started with Canva. Twenty minutes deep in a stock photo search, looking for one image that didn't feel recycled from a 2014 corporate presentation. I said there has to be something smarter than this, why do I keep doing this like this? So we built the image generation side first. Generate exactly what you need instead of searching for something close enough. Then we realized the same engine could handle full designs, ads, brand visuals, the whole visual workflow. One friction solved, three more become visible. Everything imagined can be real. That's the name. That's the point.",
     tech: ["HTML", "Supabase", "Flutterwave", "Vercel"],
-    url: "https://imagend.vercel.app/",
-    caseStudy: `<h4>The problem</h4><p>AI image generation is powerful - until you're staring at an empty prompt box wondering why your output looks like a stock photo from 2009. Most people write vague prompts and get vague results. They blame the AI. The AI is fine. The input is broken.</p><h4>The solution</h4><p>Imagend gives you 28 curated aesthetic styles - from cyberpunk editorial to product-on-white Shopify-ready - paired with a Brand Kit that bakes your colors, typography and visual language into every prompt automatically. You stop prompting from scratch and start directing with precision.</p><h4>Who it's for</h4><p>Creative directors, freelance designers, and brand teams who need consistent, on-brand AI images without hiring a prompt engineer. If you've ever wished your AI images looked like they came from a real creative director - that's what Imagend does.</p><h4>What's next</h4><p>Native Figma plugin. Batch generation. Style transfer from uploaded reference images. The roadmap is full.</p>`,
+    url: "https://www.imagendai.com/",
+    caseStudy: `<h4>The problem</h4><p>AI image generation is powerful - until you're staring at an empty prompt box wondering why your output looks like a stock photo from 2009. Most people write vague prompts and get vague results. They blame the AI. The AI is fine. The input is broken.</p><h4>The solution</h4><p>Imagend gives you 48 curated aesthetic styles - from cyberpunk editorial to product-on-white Shopify-ready - paired with a Brand Kit that bakes your colors, typography and visual language into every prompt automatically. You stop prompting from scratch and start directing with precision.</p><h4>Who it's for</h4><p>Creative directors, freelance designers, and brand teams who need consistent, on-brand AI images without hiring a prompt engineer. If you've ever wished your AI images looked like they came from a real creative director - that's what Imagend does.</p><h4>What's next</h4><p>Native Figma plugin. Batch generation. Style transfer from uploaded reference images. The roadmap is full.</p>`,
     quiz: [
       { q: "How do you currently use AI for your visual content?", opts: ["I don't use AI for images yet", "I use it occasionally but results are hit-or-miss", "I use it regularly but struggle with brand consistency", "I have a fully optimized AI image workflow"], correct: 2 },
       { q: "What is Imagend's biggest differentiator over generic AI tools?", opts: ["It generates images faster", "It locks brand colors and typography into every image via Brand Kit", "It supports more art styles than competitors", "It's free to use"], correct: 1 },
-      { q: "How many aesthetic styles does Imagend currently support?", opts: ["12 styles", "21 styles", "28 styles", "40 styles"], correct: 2 },
+      { q: "How many aesthetic styles does Imagend currently support?", opts: ["12 styles", "28 styles", "36 styles", "48 styles"], correct: 3 },
       { q: "What product in Zee's suite handles AI video (Imagend's sister)?", opts: ["Nurj", "Zing", "Kobo", "Foundeck"], correct: 1 },
       { q: "What core problem does Imagend solve?", opts: ["Slow internet speeds when generating images", "Outputs that look generic and don't match your brand", "Expensive AI subscription costs", "Copyright issues with AI art"], correct: 1 }
     ]
@@ -2857,12 +2861,12 @@ let APPS = JSON.parse(localStorage.getItem('zee_apps') || 'null') || [
     ]
   },
   {
-    id: 4, pricing: "Invite", name: "Zing Video Manager",
+    id: 4, pricing: "Free", name: "Zing Video Manager",
     section: 2,
-    tag: "AI × video pre-production", status: "invite",
+    tag: "AI × video pre-production", status: "live",
     desc: "Turn raw text scripts into production-ready AI video prompts in seconds. Zing automatically handles strict clip limits and character consistency, saving directors hours of tedious formatting so they can focus on storytelling.",
     story: "Hollywood is a full industry for a reason. Getting video output to that level requires a lot of people, a lot of coordination, and a lot of things going right at the same time. We used to think we needed that kind of team. Turns out we needed a team, just not the kind that comes late or has excuses ready. The kind you assign a scene, a clip, a whole episode to, and they just cook. Zing is that team. You direct, it produces. Clip by clip, character consistent, technically tight, no back and forth. Every video you make should be moving you toward something. Not managing software.",
-    tech: ["React", "Veo 3", "Firebase", "Vercel"],
+    tech: ["HTML", "Veo 3", "Claude", "ElevenLabs", "Vercel"],
     url: "https://zing-video-manager.vercel.app/",
     caseStudy: `<h4>The problem</h4><p>Veo 3 and modern AI video models are extraordinary - but they're unruly. They have strict clip length limits. They lose character consistency between shots. They demand prompts written in a specific technical format that has nothing to do with how directors write scripts. Creative professionals were spending more time reformatting than directing.</p><h4>The solution</h4><p>Zing takes a raw text script and converts it automatically into production-ready AI video prompts. It handles clip segmentation, character consistency mapping, voice assignment, and format compliance without you thinking about any of it. You write the story. Zing handles the machine.</p><h4>The Impact</h4><p>Beta directors have reported cutting their spool time - the time from script to first render - from over 40 minutes to under 6. That's not a small improvement. That's a workflow transformation.</p><h4>Who it's for</h4><p>Creative directors, content agencies, and brand teams producing AI video campaigns at scale. If you're making more than one video a week with AI, Zing isn't a nice-to-have. It's a necessity.</p>`,
     quiz: [
@@ -2874,20 +2878,20 @@ let APPS = JSON.parse(localStorage.getItem('zee_apps') || 'null') || [
     ]
   },
   {
-    id: 5, pricing: "Building", name: "Kobo",
+    id: 5, pricing: "Free", name: "Kobo",
     section: 2,
-    tag: "Fintech × MSME", status: "building",
-    desc: "Most Nigerian small businesses run on memory and paper. Kobo gives them a simple WhatsApp tool to track money in and out, stay tax-ready, and actually qualify for business loans.",
+    tag: "Fintech × MSME", status: "beta",
+    desc: "Most Nigerian small businesses run on memory and paper. Kobo is a simple ledger to record sales, send invoices on WhatsApp, track stock, stay tax-ready and build a sales record you can show a lender.",
     story: "If I told you I know exactly how much I spend every day, I would be lying. I can get away with that. A business cannot. Money moving without records is not just disorganized, it is a liability when the tax man comes, when a loan application is on the table, when you need to prove the business is real and not just a feeling. The new tax laws made it worse. Suddenly businesses that had been invisible to banks were also invisible to compliance. Kobo fixes both problems with the same action. Record it, invoice it, track it and the audit trail that builds up quietly on the side is the same one that gets you taken seriously by a lender. Every Kobo counts. That is the name. That is the whole product.",
-    tech: ["WhatsApp API", "Node.js", "Paystack"],
+    tech: ["React", "Firebase", "WhatsApp", "Vercel"],
     url: "https://kobo-1.vercel.app/",
     caseStudy: `<h4>The problem</h4><p>There are millions of market traders and small business owners in Lagos running serious money through their hands every single day. They know their business. They don't have records. Banks don't see them. Microfinance institutions don't trust them. They can't get loans, can't scale, can't protect themselves. Not because they're not viable - because they're invisible.</p><h4>The solution</h4><p>Kobo is a WhatsApp-native financial OS for Nigerian micro and small businesses. No app to download. No dashboard to learn. The interface is a conversation - the same one they're already having on their phones every day. Record a sale by texting it. Generate an invoice by asking. Build a tax-ready record by just... doing business normally.</p><h4>Why WhatsApp?</h4><p>Because that's where Nigerian MSMEs already live. Over 90% of small business communication in Nigeria happens on WhatsApp. Meeting people where they are isn't a design philosophy here - it's a business requirement.</p><h4>What It Unlocks</h4><p>Six months of transaction records = your first loan application. A year of consistent invoicing = your first credit profile. Kobo doesn't just manage money - it builds the financial identity that lets small businesses stop being invisible.</p>`,
     quiz: [
       { q: "How do you currently track money in your business?", opts: ["I don't - it's a blur at month end", "WhatsApp messages and mental notes", "An Excel or Google Sheet I update sometimes", "Paid accounting software like QuickBooks"], correct: 1 },
-      { q: "What platform does Kobo run on (the one 90%+ of Nigerian MSMEs already use daily)?", opts: ["Instagram DM", "Telegram", "WhatsApp", "Email"], correct: 2 },
+      { q: "Where does Kobo send your invoices to customers?", opts: ["Instagram DM", "Telegram", "WhatsApp", "Email"], correct: 2 },
       { q: "What compliance feature does Kobo include?", opts: ["CBN foreign transfer reporting", "FIRS and LIRS tax-readiness tracking", "CAC annual returns filing", "Pension fund compliance"], correct: 1 },
-      { q: "What long-term goal does consistent Kobo usage help you build toward?", opts: ["A verified social media presence", "A credit profile for microfinance loans", "A USSD payment shortcode", "An e-commerce store"], correct: 1 },
-      { q: "True or false: Kobo requires a separate app download to use.", opts: ["True", "False"], correct: 1 }
+      { q: "What long-term goal does consistent Kobo usage help you build toward?", opts: ["A verified social media presence", "A sales record you can show a lender", "A USSD payment shortcode", "An e-commerce store"], correct: 1 },
+      { q: "True or false: You need a password to sign in to Kobo.", opts: ["True", "False"], correct: 1 }
     ]
   },
   {
@@ -4270,7 +4274,7 @@ attachPreviewListeners();
       <div class="redeem-field">
         <label for="redeem-reward">What do you want?</label>
         <select id="redeem-reward" name="reward_choice">
-          <option value="lifetime_access">Lifetime free access to an app</option>
+          <option value="three_months_access">3 months free access to an app</option>
           <option value="beta_slot">Beta tester slot</option>
           <option value="merch_later">Add me to the merch/download waitlist</option>
         </select>
