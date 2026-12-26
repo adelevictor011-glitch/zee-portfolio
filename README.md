@@ -7,10 +7,8 @@ Personal portfolio — built with vanilla HTML, CSS, JS. Deployed on Vercel.
 ```
 zee-portfolio/
 ├── index.html          # Main portfolio page
-├── public/
-│   └── images/         # App screenshots + portrait
 ├── api/
-│   └── contact.js      # Contact form: AI-triaged alert to Zee (auto-reply off)
+│   └── contact.js      # Serverless: contact form, AI triage, email alert
 └── vercel.json         # Vercel config
 ```
 
@@ -20,6 +18,9 @@ zee-portfolio/
 1. Sign up at formspree.io
 2. Create a new form → copy endpoint URL
 3. In `index.html`, find `FORMSPREE_ENDPOINT` and replace the placeholder
+
+### 2. Updating apps
+There is no admin panel. Edit the `APPS` array in `index.html` and push; Vercel redeploys.
 
 ## Deploy
 Push to GitHub → Vercel auto-deploys on every commit.
