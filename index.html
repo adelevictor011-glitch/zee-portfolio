@@ -56,13 +56,13 @@
     --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-6:24px; --s-8:32px; --s-12:48px; --s-16:64px;
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; overflow-x: clip; }
   body {
     background: var(--bg);
     color: var(--fg);
     font-family: var(--body);
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip; /* clip, not hidden: hidden breaks the sticky header */
   }
 
   /* cursor handled by canvas - body hides OS cursor site-wide; interactive elements use cursor:pointer as fallback */
@@ -545,96 +545,6 @@
   .contact-link:hover { background: var(--surface-2); border-color: var(--fg-3); }
   .contact-link span { color: var(--fg-2); font-size: var(--t-14); }
 
-  /* ── AI PANEL ── */
-  #admin-panel {
-    position: fixed; right: 0; top: 0; bottom: 0; width: 400px; z-index: 200;
-    background: var(--bg); border-left: 1px solid var(--border);
-    transform: translateX(100%); transition: transform 0.4s cubic-bezier(.25,.46,.45,.94);
-    display: flex; flex-direction: column; backdrop-filter: blur(20px);
-  }
-  #admin-panel.open { transform: translateX(0); }
-  .panel-header {
-    padding: var(--s-6); border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
-  }
-  .panel-title { font-family: var(--body); font-size: var(--t-14);   color: var(--fg); }
-  .panel-close {
-    background: none; border: none; color: var(--fg-3);
-    cursor: pointer; font-size: var(--t-20); transition: color 0.2s; line-height: 1;
-    font-family: var(--body); min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center;
-  }
-  .panel-close:hover { color: var(--fg); }
-  .panel-messages {
-    flex: 1; overflow-y: auto; padding: var(--s-6);
-    display: flex; flex-direction: column; gap: var(--s-4);
-  }
-  .panel-messages::-webkit-scrollbar { width: 3px; }
-  .panel-messages::-webkit-scrollbar-track { background: transparent; }
-  .panel-messages::-webkit-scrollbar-thumb { background: var(--fg-3); border-radius: var(--r-chip); }
-  .msg {
-    max-width: 88%; padding: var(--s-3) var(--s-4);
-    font-size: var(--t-16); line-height: 1.6;
-    border-radius: var(--r-chip);
-  }
-  .msg.user {
-    background: var(--surface-2); border: 1px solid var(--border);
-    color: var(--fg); align-self: flex-end;
-    font-family: var(--body);
-  }
-  .msg.ai {
-    background: var(--surface-2); border: 1px solid var(--border);
-    color: var(--fg); align-self: flex-start;
-  }
-  .msg.ai code {
-    font-family: var(--mono); font-size: var(--t-12);
-    background: var(--surface-2); padding: 0.1rem var(--s-1);
-    color: var(--fg);
-  }
-  .typing-indicator {
-    display: flex; gap: var(--s-1); align-items: center; padding: var(--s-3) var(--s-4);
-    background: var(--surface-2); border: 1px solid var(--border);
-    align-self: flex-start; max-width: 80px; border-radius: var(--r-chip);
-  }
-  .typing-dot { width:5px; height:5px; border-radius:var(--r-pill); background:var(--fg-3); animation: tdot 1.2s ease-in-out infinite; }
-  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
-  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
-  @keyframes tdot { 0%,100%{opacity:0.3;transform:translateY(0)} 50%{opacity:1;transform:translateY(-3px)} }
-  .panel-input-wrap {
-    padding: var(--s-6); border-top: 1px solid var(--border); flex-shrink: 0;
-  }
-  .panel-input-row { display: flex; gap: var(--s-3); }
-  .panel-input {
-    flex: 1; background: var(--surface-2); border: 1px solid var(--border);
-    color: var(--fg); font-family: var(--body); font-size: var(--t-16);
-    padding: var(--s-3) var(--s-4); outline: none; border-radius: var(--r-btn);
-    transition: border-color 0.2s;
-  }
-  .panel-input:focus { border-color: var(--amber); }
-  .panel-input::placeholder { color: var(--fg-3); }
-  .panel-send {
-    background: var(--amber); border: none; color: var(--bg);
-    padding: var(--s-3) var(--s-4); font-family: var(--body); font-size: var(--t-14);
-    font-weight: 600;
-    cursor: pointer; transition: background 0.2s; border-radius: var(--r-btn);
-  }
-  .panel-send:hover { background: var(--amber-hover); }
-  .panel-hint {
-    font-family: var(--body); font-size: var(--t-12); color: var(--fg-3);
-    margin-top: var(--s-2);
-  }
-
-  /* ── ADMIN TRIGGER ── */
-  #admin-trigger {
-    position: fixed; bottom: 2.5rem; right: 2.5rem; z-index: 150;
-    background: var(--fg-3); color: var(--bg);
-    border: none; border-radius: var(--r-chip);
-    width: 52px; height: 52px;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: background 0.2s, transform 0.2s;
-    font-family: var(--mono); font-size: var(--t-16);
-  }
-  #admin-trigger:hover { background: var(--fg-3); transform: scale(1.05); }
-
   /* ── FOOTER ── */
   footer {
     border-top: 1px solid var(--border); padding: var(--s-12) var(--s-12);
@@ -843,22 +753,6 @@
     font-family: var(--body); font-size: var(--t-16);
     color: var(--fg-2); line-height: 1.6;
   }
-  /* password modal specifics */
-  .pin-input {
-    width: 100%; background: var(--surface-2);
-    border: 1px solid var(--border); color: var(--fg);
-    font-family: var(--mono); font-size: var(--t-16);
-    padding: var(--s-3) var(--s-4); outline: none;
-    transition: border-color 0.2s; border-radius: var(--r-btn);
-    text-align: center;
-  }
-  .pin-input:focus { border-color: var(--amber); }
-  .pin-error {
-    font-family: var(--body); font-size: var(--t-14);
-    color: var(--fg); margin-top: var(--s-2);
-    min-height: 1rem;
-  }
-
   @media (max-width: 900px) {
     nav { padding: var(--s-6) var(--s-6); }
     .nav-links { display: none; }
@@ -871,7 +765,6 @@
     .about-right { padding: var(--s-12) var(--s-6); }
     .about-portrait-frame { width: 220px; }
     #contact-inner { grid-template-columns: 1fr; gap: var(--s-12); padding: var(--s-16) var(--s-6); }
-    #admin-panel { width: 100%; }
     footer { flex-direction: column; gap: var(--s-4); padding: var(--s-8) var(--s-6); }
     /* hamburger nav - mobile only */
     .nav-hamburger {
@@ -1343,7 +1236,7 @@
 @media (max-width: 700px) {
   .adp-body { grid-template-columns: 1fr; }
   .adp-col-left { border-right: none; border-bottom: 1px solid var(--border); }
-  .adp-inner { width: 100vw; }
+  .adp-inner { width: 100%; }
   .zeeng-widget { bottom: 1.5rem; right: 1rem; }
   .beta-offer-banner { padding: var(--s-6); }
   .apps-section .section-title { font-size: var(--t-16); }
@@ -2877,26 +2770,6 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
   </div>
 </div>
 
-<!-- PASSWORD MODAL -->
-<div class="modal-backdrop" id="password-modal">
-  <div class="modal-box" style="max-width:380px;">
-    <div class="modal-title">Hey <em>you.</em></div>
-    <p class="modal-sub">This part is just for me. What's the password?</p>
-    <div style="position:relative;">
-      <input class="pin-input" id="pin-input" type="password" placeholder="••••••••"
-        autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
-      <button onclick="togglePinVisibility()" id="pin-eye"
-        style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--fg-3);cursor:pointer;font-size:var(--t-14);font-family:var(--body);">
-        show
-      </button>
-    </div>
-    <div class="pin-error" id="pin-error"></div>
-    <div class="modal-actions" style="margin-top:var(--s-6);">
-      <button class="modal-submit" onclick="checkPin()">Let me in →</button>
-      <button class="modal-cancel" onclick="closePasswordModal()">Never mind</button>
-    </div>
-  </div>
-</div>
 
 <!-- AUTOSCROLL CAROUSEL POPUP -->
 <div class="app-preview-popup" id="preview-popup">
@@ -2911,24 +2784,6 @@ body { font-size: var(--t-16); line-height: 1.6; background: var(--bg); color: v
   </div>
   <div class="popup-dots" id="popup-dots"></div>
 </div>
-
-<button id="admin-trigger" title="Manage Apps" onclick="openAdminPanel()" style="opacity:0;pointer-events:none;position:fixed;bottom:2.5rem;right:2.5rem;z-index:150;background:var(--amber);color:var(--bg);border:none;border-radius:var(--r-btn);width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-family:var(--body);font-size:var(--t-16);">⚡</button>
-<div id="admin-panel">
-  <div class="panel-header">
-    <div class="panel-title">⚡ App manager</div>
-    <button class="deploy-btn" id="deploy-btn" onclick="deployToGitHub()" title="Commit & deploy to Vercel">↑ Deploy</button>
-    <button class="panel-close" onclick="togglePanel()">✕</button>
-  </div>
-  <div class="panel-messages" id="panel-messages"></div>
-  <div class="panel-input-wrap">
-    <div class="panel-input-row">
-      <input class="panel-input" id="panel-input" placeholder="Tell me what to add or change..." />
-      <button class="panel-send" onclick="sendMessage()">Send</button>
-    </div>
-    <div class="panel-hint">Try: "Add Zing Video Manager - AI video campaign tool for Nigerian creators. Status: live. Tech: React, Firebase, Veo3."</div>
-  </div>
-</div>
-
 
 <script type="application/json" id="portrait-data">"/img/portrait.webp"</script>
 
@@ -3111,7 +2966,6 @@ let APPS = JSON.parse(localStorage.getItem('zee_apps') || 'null') || [
   }
 ];
 
-function saveApps() { localStorage.setItem('zee_apps', JSON.stringify(APPS)); }
 
 // ── RENDER APPS ─────────────────────────────────────────────────────────────
 const STATUS_CONFIG = {
@@ -3542,270 +3396,6 @@ function submitContactForm() {
   document.getElementById('contact-success').style.display = 'block';
 }
 document.getElementById('contact-modal')?.addEventListener('click', function(e) { if (e.target===this) closeContactModal(); });
-
-// ── ADMIN AUTH ─────────────────────────────────────────────────────────────────
-const ADMIN_HASH = 'de8290d4d35d437e1105d100b60e74113f97b2eb';
-
-// ── SECRET ADMIN TRIGGER - tap ZEE.DEV logo 7 times ─────────────────────────
-let zTapCount = 0;
-let zTapTimer = null;
-const Z_TARGET = 7;
-
-document.addEventListener('DOMContentLoaded', function() {
-  const logo = document.getElementById('nav-logo');
-  if (!logo) return;
-  logo.addEventListener('click', function(e) {
-    e.preventDefault();
-    zTapCount++;
-    clearTimeout(zTapTimer);
-    if (zTapCount >= Z_TARGET) {
-      zTapCount = 0;
-      // Confirm flash - logo goes green for a moment
-      logo.style.color = 'var(--live)';
-      
-      setTimeout(() => { logo.style.color = ''; logo.style.letterSpacing = ''; }, 600);
-      // Open admin
-      if (adminUnlocked) {
-        revealAdminTrigger();
-        togglePanel();
-      } else {
-        openAdminPanel();
-      }
-    } else {
-      // Subtle pulse to acknowledge tap
-      logo.style.opacity = '0.5';
-      setTimeout(() => { logo.style.opacity = ''; }, 100);
-      // Reset counter after 2s inactivity
-      zTapTimer = setTimeout(() => { zTapCount = 0; }, 2000);
-    }
-  });
-});
-
-let adminUnlocked = false;
-let pendingOpen = false;
-
-// Restore session if previously authenticated
-(function() {
-  if (sessionStorage.getItem('zee_admin') === '1') {
-    adminUnlocked = true;
-    window.addEventListener('DOMContentLoaded', revealAdminTrigger);
-  }
-})();
-
-async function sha1(str) {
-  const buf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(str));
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
-}
-function adminSignOut() {
-  adminUnlocked = false;
-  sessionStorage.removeItem('zee_admin_email');
-  const btn = document.getElementById('admin-trigger');
-  btn.style.opacity = '0';
-  btn.style.pointerEvents = 'none';
-  if (typeof google !== 'undefined') google.accounts.id.disableAutoSelect();
-}
-
-function openAdminPanel() {
-  if (adminUnlocked) { togglePanel(); return; }
-  pendingOpen = true;
-  document.getElementById('pin-input').value = '';
-  document.getElementById('pin-error').textContent = '';
-  document.getElementById('password-modal').classList.add('open');
-  setTimeout(() => document.getElementById('pin-input').focus(), 300);
-}
-function revealAdminTrigger() {
-  const btn = document.getElementById('admin-trigger');
-  if (btn) { btn.style.opacity = '1'; btn.style.pointerEvents = 'all'; }
-}
-
-function grantAdminAccess(email) {
-  adminUnlocked = true;
-  revealAdminTrigger();
-  if (pendingOpen) { pendingOpen = false; setTimeout(togglePanel, 200); }
-}
-
-async function checkPin() {
-  const val = document.getElementById('pin-input').value.trim();
-  if (!val) return;
-  const hash = await sha1(val);
-  if (hash === ADMIN_HASH) {
-    sessionStorage.setItem('zee_admin','1');
-    adminUnlocked = true;
-    closePasswordModal();
-    grantAdminAccess('madebyyouni@gmail.com');
-  } else {
-    document.getElementById('pin-error').textContent = 'Wrong password - try again.';
-    document.getElementById('pin-input').value = '';
-    document.getElementById('pin-input').focus();
-  }
-}
-function closePasswordModal() {
-  document.getElementById('password-modal').classList.remove('open');
-}
-function togglePinVisibility() {
-  const inp = document.getElementById('pin-input');
-  const eye = document.getElementById('pin-eye');
-  if (inp.type === 'password') { inp.type = 'text'; eye.textContent = 'hide'; }
-  else { inp.type = 'password'; eye.textContent = 'show'; }
-  inp.focus();
-}
-document.getElementById('pin-input').addEventListener('keydown', e => { if (e.key==='Enter') checkPin(); });
-document.getElementById('password-modal').addEventListener('click', function(e) { if (e.target===this) closePasswordModal(); });
-
-
-// ── GITHUB AUTO-DEPLOY ────────────────────────────────────────────────────────
-const DEPLOY_SECRET = 'PASTE_YOUR_DEPLOY_SECRET_HERE'; // ← replace before going live
-
-async function deployToGitHub() {
-  const btn = document.getElementById('deploy-btn');
-  if (!btn) return;
-
-  if (!DEPLOY_SECRET || DEPLOY_SECRET.includes('PASTE_YOUR')) {
-    addMsg('ai', '⚠️ Deploy secret not set. Open <code>index.html</code>, find <code>DEPLOY_SECRET</code> and replace the placeholder with the value you set in Vercel dashboard.');
-    return;
-  }
-  btn.disabled = true; btn.textContent = '↑ Deploying...'; btn.className = 'deploy-btn deploying';
-  try {
-    const res = await fetch('/api/update-portfolio', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-deploy-secret': DEPLOY_SECRET },
-      body: JSON.stringify({ apps: APPS })
-    });
-    const data = await res.json();
-    if (res.ok && data.success) {
-      btn.textContent = '✓ Deployed'; btn.className = 'deploy-btn success';
-      addMsg('ai', '✅ Committed to GitHub! Vercel is deploying now - live in ~30 seconds.' +
-        (data.commit ? ` <a href="${data.commit}" target="_blank" style="color:var(--fg)">View commit →</a>` : ''));
-      setTimeout(() => { btn.disabled = false; btn.textContent = '↑ Deploy'; btn.className = 'deploy-btn'; }, 4000);
-    } else { throw new Error(data.error || 'Deploy failed'); }
-  } catch(err) {
-    btn.textContent = '✗ Failed'; btn.className = 'deploy-btn error';
-    addMsg('ai', '❌ Deploy failed: ' + err.message);
-    setTimeout(() => { btn.disabled = false; btn.textContent = '↑ Deploy'; btn.className = 'deploy-btn'; }, 3000);
-  }
-}
-
-// ── ADMIN PANEL ────────────────────────────────────────────────────────────────
-let panelOpen = false;
-let history = [];
-
-function togglePanel() {
-  panelOpen = !panelOpen;
-  document.getElementById('admin-panel').classList.toggle('open', panelOpen);
-  if (panelOpen && history.length === 0) {
-    addMsg('ai', `Welcome back, Zee! 👋 Your portfolio is looking good.<br><br>Tell me what to do:
-<br><br>• <code>Add [App Name] - description. Status: live/beta/building. Tech: X, Y.</code>
-<br>• <code>Remove [App Name]</code>
-<br>• <code>Update [App Name]: change this...</code>
-<br>• <code>List all apps</code>
-<br><br>What are we updating today?`);
-  }
-}
-
-function addMsg(role, content) {
-  const wrap = document.getElementById('panel-messages');
-  const div = document.createElement('div');
-  div.className = `msg ${role}`;
-  div.innerHTML = content;
-  wrap.appendChild(div);
-  wrap.scrollTop = wrap.scrollHeight;
-  return div;
-}
-
-function showTyping() {
-  const wrap = document.getElementById('panel-messages');
-  const div = document.createElement('div');
-  div.className = 'typing-indicator';
-  div.id = 'typing';
-  div.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
-  wrap.appendChild(div);
-  wrap.scrollTop = wrap.scrollHeight;
-}
-
-function hideTyping() { const t = document.getElementById('typing'); if (t) t.remove(); }
-
-async function sendMessage() {
-  const input = document.getElementById('panel-input');
-  const text = input.value.trim();
-  if (!text) return;
-  input.value = '';
-  addMsg('user', text);
-  history.push({ role: 'user', content: text });
-  showTyping();
-
-  const systemPrompt = `You are an AI portfolio manager for Zee, a Lagos-based solo founder and builder. You manage a JSON array of apps/projects shown on their portfolio page.
-
-Current apps:
-${JSON.stringify(APPS, null, 2)}
-
-You can:
-1. ADD apps - when user says "add [name]", extract: name, tag (category), status (live/beta/building/shipped), desc (2-3 sentences max), tech (array), url (optional).
-2. REMOVE apps - when user says "remove [name]".
-3. UPDATE apps - when user says "update [name]", modify specific fields.
-4. LIST apps - show a summary.
-
-When you perform an action, respond with a JSON block AND a human message, in this format:
-ACTION: [ADD|REMOVE|UPDATE|NONE]
-DATA: [JSON object for ADD/UPDATE, or app name string for REMOVE, or null for NONE/LIST]
-REPLY: [Your friendly response message, HTML allowed, no markdown]
-
-Be concise. Infer missing fields intelligently from context. For status, pick from: live, building, shipped, beta.`;
-
-  try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 1000,
-        system: systemPrompt,
-        messages: history
-      })
-    });
-    const data = await res.json();
-    hideTyping();
-    const raw = data.content?.[0]?.text || '';
-    history.push({ role: 'assistant', content: raw });
-
-    // parse response
-    const actionMatch = raw.match(/ACTION:\s*(ADD|REMOVE|UPDATE|NONE|LIST)/i);
-    const dataMatch = raw.match(/DATA:\s*(\{[\s\S]*?\}|\[[\s\S]*?\]|"[^"]*"|null)/);
-    const replyMatch = raw.match(/REPLY:\s*([\s\S]*?)(?:\n(?:ACTION|DATA)|$)/);
-
-    const action = actionMatch?.[1]?.toUpperCase();
-    const replyText = replyMatch?.[1]?.trim() || raw;
-
-    if (action === 'ADD' && dataMatch) {
-      try {
-        const newApp = JSON.parse(dataMatch[1]);
-        newApp.id = Date.now();
-        if (!newApp.url) newApp.url = '#';
-        APPS.push(newApp);
-        saveApps(); 
-renderApps();
-      } catch(e) {}
-    } else if (action === 'REMOVE' && dataMatch) {
-      const nameRaw = dataMatch[1].replace(/"/g,'').toLowerCase();
-      APPS = APPS.filter(a => !a.name.toLowerCase().includes(nameRaw));
-      saveApps(); renderApps();
-    } else if (action === 'UPDATE' && dataMatch) {
-      try {
-        const upd = JSON.parse(dataMatch[1]);
-        const idx = APPS.findIndex(a => a.name.toLowerCase().includes((upd.name||'').toLowerCase()));
-        if (idx > -1) { APPS[idx] = { ...APPS[idx], ...upd }; saveApps(); renderApps(); }
-      } catch(e) {}
-    }
-
-    addMsg('ai', replyText);
-  } catch(e) {
-    hideTyping();
-    addMsg('ai', 'Hmm, something went wrong. Check your connection and try again.');
-  }
-}
-
-document.getElementById('panel-input').addEventListener('keydown', e => {
-  if (e.key === 'Enter') sendMessage();
-});
 
 // ── PREVIEW POPUP ENGINE (clean rewrite) ────────────────────────────────────
 const popup      = document.getElementById('preview-popup');
